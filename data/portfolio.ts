@@ -12,6 +12,26 @@ export interface PortfolioItem {
 
 export const portfolioData: PortfolioItem[] = [
   {
+    id: 'qiswa-nusantara',
+    title: 'PT. Qiswa Nusantara Aviasi',
+    description: 'Ekosistem penerbangan terpadu di Indonesia. Building Airlines, Connecting Markets, Creating Opportunities.',
+    image: '/images/portfolio/qiswa-nusantara.png',
+    technologies: ['Next.js', 'React', 'Tailwind CSS', 'TypeScript'],
+    role: 'Full Stack Developer',
+    category: 'Full Stack',
+    demoUrl: 'https://qiswanusantara.com/',
+  },
+  {
+    id: 'mmg-distribution',
+    title: 'MMG Distribution System',
+    description: 'Platform distribusi multi-tier (Master & Reseller) terintegrasi untuk otomatisasi rantai pasok & analisis real-time.',
+    image: '/images/portfolio/mmg-distribution.png',
+    technologies: ['Next.js', 'React', 'Tailwind CSS', 'Node.js'],
+    role: 'Full Stack Developer',
+    category: 'Full Stack',
+    demoUrl: 'https://mmg.harvest-ai.pro/',
+  },
+  {
     id: 'pondok-pesantren-malang',
     title: 'Pondok Pesantren Malang',
     description: 'Wahai Para Pewaris Rosulullah SAW - Mari Mondok! Mondok sambil sekolah dan kuliah!!',
