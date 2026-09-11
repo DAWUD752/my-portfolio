@@ -32,7 +32,7 @@ export const ContactSection = () => {
         {/* Contact Info Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto mb-10 text-left">
           <a
-            href="https://wa.me/6292260900132?text=Halo,%20saya%20ingin%20konsultasi%20mengenai%20pembuatan%20website"
+            href="https://wa.me/6282260900132?text=Halo,%20saya%20ingin%20konsultasi%20mengenai%20pembuatan%20website"
             target="_blank"
             rel="noopener noreferrer"
             className="p-4 rounded-xl border border-border bg-slate-50/50 hover:bg-slate-100 transition-colors flex items-center gap-4 group"
@@ -42,7 +42,7 @@ export const ContactSection = () => {
             </div>
             <div>
               <span className="text-xs font-semibold uppercase tracking-wider text-muted block">WhatsApp</span>
-              <span className="text-secondary font-medium font-mono text-base">092260900132</span>
+              <span className="text-secondary font-medium font-mono text-base">082260900132</span>
             </div>
           </a>
 
@@ -63,7 +63,7 @@ export const ContactSection = () => {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
           <Button asChild size="lg" className="w-full sm:w-auto h-14 px-8 text-lg shadow-lg hover:shadow-xl">
             <a 
-              href="https://wa.me/6292260900132?text=Halo,%20saya%20ingin%20konsultasi%20mengenai%20pembuatan%20website" 
+              href="https://wa.me/6282260900132?text=Halo,%20saya%20ingin%20konsultasi%20mengenai%20pembuatan%20website" 
               target="_blank" 
               rel="noopener noreferrer"
               className="flex items-center gap-2"

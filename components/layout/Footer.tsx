@@ -31,8 +31,8 @@ export const Footer = () => {
             <h3 className="text-lg font-semibold mb-4 text-white">Connect</h3>
             <ul className="flex flex-col gap-2 text-slate-300 text-sm mb-4">
               <li>
-                <a href="https://wa.me/6292260900132" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-2">
-                  <span>WA:</span> <span>092260900132</span>
+                <a href="https://wa.me/6282260900132" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-2">
+                  <span>WA:</span> <span>082260900132</span>
                 </a>
               </li>
               <li>
