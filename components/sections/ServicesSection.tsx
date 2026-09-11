@@ -63,7 +63,7 @@ export const ServicesSection = () => {
                   </div>
                   <Button asChild size="sm" variant="ghost" className="px-0 hover:bg-transparent hover:text-blue-700">
                     <a 
-                      href={`https://wa.me/6282260900132?text=Halo,%20saya%20tertarik%20dengan%20layanan%20${encodeURIComponent(service.title)}`}
+                      href={`https://wa.me/6292260900132?text=Halo,%20saya%20tertarik%20dengan%20layanan%20${encodeURIComponent(service.title)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >

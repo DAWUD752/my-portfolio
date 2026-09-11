@@ -44,7 +44,7 @@ export const HeroSection = () => {
                 <a href="#portfolio">Lihat Portfolio</a>
               </Button>
               <Button asChild variant="secondary" size="lg">
-                <a href="https://wa.me/6282260900132" target="_blank" rel="noopener noreferrer">Hubungi Saya</a>
+                <a href="https://wa.me/6292260900132" target="_blank" rel="noopener noreferrer">Hubungi Saya</a>
               </Button>
             </div>
 

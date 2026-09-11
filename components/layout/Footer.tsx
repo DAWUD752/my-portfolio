@@ -29,6 +29,18 @@ export const Footer = () => {
           
           <div>
             <h3 className="text-lg font-semibold mb-4 text-white">Connect</h3>
+            <ul className="flex flex-col gap-2 text-slate-300 text-sm mb-4">
+              <li>
+                <a href="https://wa.me/6292260900132" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-2">
+                  <span>WA:</span> <span>092260900132</span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:zahriaksa@gmail.com" className="hover:text-white transition-colors flex items-center gap-2">
+                  <span>Email:</span> <span>zahriaksa@gmail.com</span>
+                </a>
+              </li>
+            </ul>
             <div className="flex items-center gap-4">
               <a href="https://github.com/DAWUD752" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors text-white" aria-label="GitHub">
                 <FaGithub className="w-5 h-5" />

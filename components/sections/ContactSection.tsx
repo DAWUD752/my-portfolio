@@ -3,7 +3,7 @@
 import React from 'react';
 import { Section } from '../layout/Section';
 import { Button } from '../ui/Button';
-import { Mail, MessageCircle } from 'lucide-react';
+import { Mail, MessageCircle, Phone } from 'lucide-react';
 import { FaGithub, FaInstagram, FaLinkedin, FaTwitter } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
@@ -25,14 +25,45 @@ export const ContactSection = () => {
           Mulai Project Anda Sekarang
         </h2>
         
-        <p className="text-lg md:text-xl text-muted mb-10 max-w-2xl mx-auto">
+        <p className="text-lg md:text-xl text-muted mb-8 max-w-2xl mx-auto">
           Punya ide luar biasa? Mari diskusikan bagaimana kita bisa mewujudkannya. Konsultasi pertama selalu gratis!
         </p>
+
+        {/* Contact Info Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto mb-10 text-left">
+          <a
+            href="https://wa.me/6292260900132?text=Halo,%20saya%20ingin%20konsultasi%20mengenai%20pembuatan%20website"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-4 rounded-xl border border-border bg-slate-50/50 hover:bg-slate-100 transition-colors flex items-center gap-4 group"
+          >
+            <div className="w-12 h-12 rounded-lg bg-green-500/10 text-green-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+              <Phone className="w-6 h-6" />
+            </div>
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted block">WhatsApp</span>
+              <span className="text-secondary font-medium font-mono text-base">092260900132</span>
+            </div>
+          </a>
+
+          <a
+            href="mailto:zahriaksa@gmail.com"
+            className="p-4 rounded-xl border border-border bg-slate-50/50 hover:bg-slate-100 transition-colors flex items-center gap-4 group"
+          >
+            <div className="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center group-hover:scale-105 transition-transform">
+              <Mail className="w-6 h-6" />
+            </div>
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted block">Email</span>
+              <span className="text-secondary font-medium text-base">zahriaksa@gmail.com</span>
+            </div>
+          </a>
+        </div>
         
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
           <Button asChild size="lg" className="w-full sm:w-auto h-14 px-8 text-lg shadow-lg hover:shadow-xl">
             <a 
-              href="https://wa.me/6282260900132?text=Halo,%20saya%20ingin%20konsultasi%20mengenai%20pembuatan%20website" 
+              href="https://wa.me/6292260900132?text=Halo,%20saya%20ingin%20konsultasi%20mengenai%20pembuatan%20website" 
               target="_blank" 
               rel="noopener noreferrer"
               className="flex items-center gap-2"
@@ -43,7 +74,7 @@ export const ContactSection = () => {
           
           <Button asChild variant="secondary" size="lg" className="w-full sm:w-auto h-14 px-8 text-lg">
             <a 
-              href="mailto:hello@example.com" 
+              href="mailto:zahriaksa@gmail.com" 
               className="flex items-center gap-2"
             >
               <Mail className="w-5 h-5" />
