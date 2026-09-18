@@ -4,6 +4,7 @@ import { BackToTop } from "@/components/ui/BackToTop";
 
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
+import { ExperienceResumeSection } from "@/components/sections/ExperienceResumeSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { PortfolioSection } from "@/components/sections/PortfolioSection";
@@ -19,6 +20,7 @@ export default function Home() {
       <main>
         <HeroSection />
         <AboutSection />
+        <ExperienceResumeSection />
         <SkillsSection />
         <ServicesSection />
         <PortfolioSection />
