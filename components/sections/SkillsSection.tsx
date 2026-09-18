@@ -24,6 +24,7 @@ const renderIcon = (iconName: string, name: string) => {
   if (iconName === 'tailwindcss') deviconClass = 'tailwindcss/tailwindcss-original';
   else if (iconName === 'nextjs') deviconClass = 'nextjs/nextjs-original';
   else if (iconName === 'postman') deviconClass = 'postman/postman-original';
+  else if (iconName === 'codeigniter') deviconClass = 'codeigniter/codeigniter-plain';
 
   return (
     <img 

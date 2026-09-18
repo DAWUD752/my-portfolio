@@ -26,8 +26,9 @@ export const skillsData: SkillCategory[] = [
   {
     category: 'Backend',
     items: [
-      { name: 'PHP', level: 'Intermediate', icon: 'php' },
-      { name: 'Laravel', level: 'Intermediate', icon: 'laravel' },
+      { name: 'PHP', level: 'Advanced', icon: 'php' },
+      { name: 'Laravel', level: 'Advanced', icon: 'laravel' },
+      { name: 'CodeIgniter', level: 'Advanced', icon: 'codeigniter' },
       { name: 'REST API', level: 'Advanced', icon: 'lucide:ServerCog' },
     ],
   },
