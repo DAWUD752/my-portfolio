@@ -12,6 +12,16 @@ export interface PortfolioItem {
 
 export const portfolioData: PortfolioItem[] = [
   {
+    id: 'siemba',
+    title: 'SIEMBA (Bantengan Tumpang)',
+    description: 'Wadah digital resmi pendokumentasian, direktori komunitas, warta budaya, dan official merchandise kesenian Bantengan.',
+    image: '/images/portfolio/siemba.png',
+    technologies: ['Next.js', 'React', 'Tailwind CSS', 'Full Stack'],
+    role: 'Full Stack Developer',
+    category: 'Full Stack',
+    demoUrl: 'https://siemba.id/',
+  },
+  {
     id: 'qiswa-nusantara',
     title: 'PT. Qiswa Nusantara Aviasi',
     description: 'Ekosistem penerbangan terpadu di Indonesia. Building Airlines, Connecting Markets, Creating Opportunities.',
