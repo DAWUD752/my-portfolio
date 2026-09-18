@@ -16,7 +16,6 @@ import {
   Award,
   FileBadge,
   Download,
-  ExternalLink,
   Calendar,
   MapPin,
   Sparkles,
@@ -40,35 +39,43 @@ export const ExperienceResumeSection = () => {
       id="resume"
       title="Pengalaman & Kualifikasi"
       subtitle="Rekam jejak profesional, latar belakang pendidikan, publikasi riset, serta sertifikasi keahlian."
-      className="bg-slate-50/60"
+      className="bg-gradient-to-b from-slate-50/70 via-indigo-50/30 to-slate-50/70"
     >
       {/* Top Action Bar: Download CV & Preview CV */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-10 p-6 rounded-2xl bg-white border border-border shadow-sm">
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-            <FileText className="w-6 h-6" />
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-10 p-6 sm:p-7 rounded-3xl bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white shadow-xl shadow-indigo-950/20 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-60 h-60 bg-purple-500/20 rounded-full blur-2xl pointer-events-none" />
+
+        <div className="flex items-center gap-4 relative z-10">
+          <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md text-cyan-300 border border-white/20 flex items-center justify-center shrink-0 shadow-inner">
+            <FileText className="w-7 h-7" />
           </div>
           <div>
-            <h4 className="font-bold font-poppins text-secondary text-base">
+            <div className="flex items-center gap-2">
+              <span className="px-2.5 py-0.5 rounded-full bg-cyan-400/20 text-cyan-300 text-[10px] font-extrabold uppercase tracking-wider border border-cyan-400/30">
+                Official Document
+              </span>
+            </div>
+            <h4 className="font-bold font-poppins text-white text-lg sm:text-xl mt-1">
               Curriculum Vitae (CV) Resmi
             </h4>
-            <p className="text-xs text-muted">
-              Dokumen resmi format PDF siap unduh • Zahri Aksa Dautd, S.Kom.
+            <p className="text-xs sm:text-sm text-slate-300">
+              Dokumen PDF siap unduh • Zahri Aksa Dautd, S.Kom.
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 w-full sm:w-auto">
+        <div className="flex items-center gap-3 w-full sm:w-auto relative z-10">
           <Button
             variant="outline"
             size="sm"
             onClick={() => setIsPreviewOpen(true)}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border-white/30 backdrop-blur-md hover:text-white"
           >
-            <Eye className="w-4 h-4 text-primary" />
+            <Eye className="w-4 h-4 text-cyan-300" />
             <span>Preview CV</span>
           </Button>
-          <Button asChild size="sm" className="flex-1 sm:flex-initial">
+          <Button asChild size="sm" className="flex-1 sm:flex-initial bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-slate-950 font-extrabold shadow-lg border-none hover:scale-105 transition-all">
             <a
               href="/CV-Zahri-Aksa-Dautd.pdf"
               download="CV_Zahri_Aksa_Dautd.pdf"
@@ -81,20 +88,20 @@ export const ExperienceResumeSection = () => {
         </div>
       </div>
 
-      {/* Tabs Navigation */}
-      <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12">
+      {/* Tabs Navigation with Rich Styling */}
+      <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12">
         <button
           onClick={() => setActiveTab('experience')}
           className={cn(
-            "flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300",
+            "flex items-center gap-2 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-300",
             activeTab === 'experience'
-              ? "bg-primary text-white shadow-md shadow-primary/20 scale-105"
-              : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+              ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-indigo-500/25 scale-105"
+              : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 shadow-xs"
           )}
         >
           <Briefcase className="w-4 h-4" />
           <span>Pengalaman Kerja</span>
-          <span className="text-xs px-2 py-0.5 rounded-full bg-white/20 ml-1">
+          <span className={cn("text-xs px-2 py-0.5 rounded-full ml-1", activeTab === 'experience' ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600")}>
             {workExperience.length}
           </span>
         </button>
@@ -102,15 +109,15 @@ export const ExperienceResumeSection = () => {
         <button
           onClick={() => setActiveTab('education')}
           className={cn(
-            "flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300",
+            "flex items-center gap-2 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-300",
             activeTab === 'education'
-              ? "bg-primary text-white shadow-md shadow-primary/20 scale-105"
-              : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+              ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-indigo-500/25 scale-105"
+              : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 shadow-xs"
           )}
         >
           <GraduationCap className="w-4 h-4" />
           <span>Pendidikan</span>
-          <span className="text-xs px-2 py-0.5 rounded-full bg-white/20 ml-1">
+          <span className={cn("text-xs px-2 py-0.5 rounded-full ml-1", activeTab === 'education' ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600")}>
             {educationData.length}
           </span>
         </button>
@@ -118,15 +125,15 @@ export const ExperienceResumeSection = () => {
         <button
           onClick={() => setActiveTab('achievements')}
           className={cn(
-            "flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300",
+            "flex items-center gap-2 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-300",
             activeTab === 'achievements'
-              ? "bg-primary text-white shadow-md shadow-primary/20 scale-105"
-              : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+              ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-indigo-500/25 scale-105"
+              : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 shadow-xs"
           )}
         >
           <Award className="w-4 h-4" />
           <span>Publikasi & Prestasi</span>
-          <span className="text-xs px-2 py-0.5 rounded-full bg-white/20 ml-1">
+          <span className={cn("text-xs px-2 py-0.5 rounded-full ml-1", activeTab === 'achievements' ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600")}>
             {achievementsData.length}
           </span>
         </button>
@@ -134,15 +141,15 @@ export const ExperienceResumeSection = () => {
         <button
           onClick={() => setActiveTab('certifications')}
           className={cn(
-            "flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300",
+            "flex items-center gap-2 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-300",
             activeTab === 'certifications'
-              ? "bg-primary text-white shadow-md shadow-primary/20 scale-105"
-              : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+              ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-indigo-500/25 scale-105"
+              : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 shadow-xs"
           )}
         >
           <FileBadge className="w-4 h-4" />
           <span>Sertifikasi & Pelatihan</span>
-          <span className="text-xs px-2 py-0.5 rounded-full bg-white/20 ml-1">
+          <span className={cn("text-xs px-2 py-0.5 rounded-full ml-1", activeTab === 'certifications' ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600")}>
             {certificationsData.length}
           </span>
         </button>
@@ -162,25 +169,25 @@ export const ExperienceResumeSection = () => {
             {workExperience.map((item) => (
               <div
                 key={item.id}
-                className="bg-white rounded-2xl p-6 sm:p-8 border border-border shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden"
+                className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-indigo-300 transition-all duration-300 relative overflow-hidden group"
               >
-                <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-primary to-accent" />
+                <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-blue-600 to-indigo-600" />
                 
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-4">
                   <div>
-                    <h3 className="text-xl font-bold font-poppins text-secondary">
+                    <h3 className="text-xl font-bold font-poppins text-slate-900 group-hover:text-indigo-600 transition-colors">
                       {item.role}
                     </h3>
-                    <p className="text-base font-semibold text-primary">
+                    <p className="text-base font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
                       {item.company}
                     </p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-muted font-medium">
-                    <span className="inline-flex items-center gap-1 bg-slate-100 px-3 py-1.5 rounded-full">
-                      <Calendar className="w-3.5 h-3.5 text-primary" />
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+                    <span className="inline-flex items-center gap-1.5 bg-blue-50 text-blue-800 border border-blue-200 px-3 py-1.5 rounded-xl">
+                      <Calendar className="w-3.5 h-3.5 text-blue-600" />
                       {item.period}
                     </span>
-                    <span className="inline-flex items-center gap-1 bg-slate-100 px-3 py-1.5 rounded-full">
+                    <span className="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1.5 rounded-xl">
                       <MapPin className="w-3.5 h-3.5 text-slate-500" />
                       {item.location}
                     </span>
@@ -199,7 +206,7 @@ export const ExperienceResumeSection = () => {
                 {item.skills && (
                   <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
                     {item.skills.map((skill) => (
-                      <Badge key={skill} variant="default" className="bg-slate-100 text-slate-700 text-xs">
+                      <Badge key={skill} variant="default" className="bg-slate-100 text-slate-700 text-xs hover:bg-indigo-50 hover:text-indigo-700 transition-colors">
                         {skill}
                       </Badge>
                     ))}
@@ -222,25 +229,25 @@ export const ExperienceResumeSection = () => {
             {educationData.map((item) => (
               <div
                 key={item.id}
-                className="bg-white rounded-2xl p-6 sm:p-8 border border-border shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden"
+                className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-emerald-300 transition-all duration-300 relative overflow-hidden group"
               >
-                <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-primary to-accent" />
+                <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-emerald-500 to-teal-600" />
                 
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-4">
                   <div>
-                    <h3 className="text-xl font-bold font-poppins text-secondary">
+                    <h3 className="text-xl font-bold font-poppins text-slate-900 group-hover:text-emerald-700 transition-colors">
                       {item.role}
                     </h3>
-                    <p className="text-base font-semibold text-primary">
+                    <p className="text-base font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-700">
                       {item.company}
                     </p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-muted font-medium">
-                    <span className="inline-flex items-center gap-1 bg-slate-100 px-3 py-1.5 rounded-full">
-                      <Calendar className="w-3.5 h-3.5 text-primary" />
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+                    <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                      <Calendar className="w-3.5 h-3.5 text-emerald-600" />
                       {item.period}
                     </span>
-                    <span className="inline-flex items-center gap-1 bg-slate-100 px-3 py-1.5 rounded-full">
+                    <span className="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1.5 rounded-xl">
                       <MapPin className="w-3.5 h-3.5 text-slate-500" />
                       {item.location}
                     </span>
@@ -248,7 +255,7 @@ export const ExperienceResumeSection = () => {
                 </div>
 
                 {item.highlight && (
-                  <div className="mb-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-bold text-xs shadow-xs">
+                  <div className="mb-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 text-amber-950 font-black text-xs shadow-xs">
                     <Sparkles className="w-4 h-4 text-amber-500" />
                     <span>{item.highlight}</span>
                   </div>
@@ -289,19 +296,19 @@ export const ExperienceResumeSection = () => {
             {achievementsData.map((item) => (
               <div
                 key={item.id}
-                className="bg-white rounded-2xl p-6 sm:p-7 border border-border shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+                className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-purple-300 transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
+                    <span className="px-3 py-1 rounded-full bg-gradient-to-r from-purple-500/10 to-indigo-500/10 text-purple-700 border border-purple-200 text-xs font-bold">
                       {item.category}
                     </span>
-                    <span className="text-xs text-muted font-bold">
+                    <span className="text-xs text-slate-500 font-extrabold bg-slate-100 px-2.5 py-1 rounded-lg">
                       {item.year}
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-bold font-poppins text-secondary mb-2 leading-snug">
+                  <h3 className="text-lg font-bold font-poppins text-slate-900 mb-2 leading-snug">
                     {item.title}
                   </h3>
 
@@ -309,7 +316,7 @@ export const ExperienceResumeSection = () => {
                     {item.role}
                   </p>
 
-                  <div className="mb-4 inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                  <div className="mb-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 text-emerald-900 text-xs font-bold">
                     <BrainCircuit className="w-4 h-4 text-emerald-600" />
                     <span>{item.highlight}</span>
                   </div>
@@ -321,7 +328,7 @@ export const ExperienceResumeSection = () => {
 
                 <div className="flex flex-wrap gap-1.5 pt-4 border-t border-slate-100">
                   {item.tags.map((tag) => (
-                    <Badge key={tag} variant="default" className="bg-slate-100 text-slate-600 text-xs">
+                    <Badge key={tag} variant="default" className="bg-slate-100 text-slate-700 text-xs">
                       {tag}
                     </Badge>
                   ))}
@@ -343,23 +350,23 @@ export const ExperienceResumeSection = () => {
             {certificationsData.map((cert) => (
               <div
                 key={cert.id}
-                className="bg-white rounded-2xl p-5 border border-border shadow-xs hover:shadow-md hover:border-primary/30 transition-all duration-300 flex flex-col justify-between gap-4"
+                className="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs hover:shadow-xl hover:border-blue-400 transition-all duration-300 flex flex-col justify-between gap-4 group"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-3">
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center mb-3 shadow-md group-hover:scale-105 transition-transform">
                     <FileBadge className="w-5 h-5" />
                   </div>
-                  <h4 className="font-bold text-sm text-secondary leading-snug mb-1">
+                  <h4 className="font-bold text-sm text-slate-900 leading-snug mb-1">
                     {cert.name}
                   </h4>
-                  <p className="text-xs text-primary font-medium">
+                  <p className="text-xs text-indigo-600 font-bold">
                     {cert.issuer}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-muted">
-                  <span className="font-medium">{cert.category}</span>
-                  <span className="font-semibold text-slate-700">{cert.period}</span>
+                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                  <span className="font-semibold text-slate-700">{cert.category}</span>
+                  <span className="font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md">{cert.period}</span>
                 </div>
               </div>
             ))}
@@ -370,22 +377,22 @@ export const ExperienceResumeSection = () => {
       {/* CV Preview Modal */}
       <AnimatePresence>
         {isPreviewOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/70 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-sm">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden"
+              className="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-slate-200"
             >
-              <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-900 text-white">
                 <div className="flex items-center gap-2.5">
-                  <FileText className="w-5 h-5 text-primary" />
-                  <span className="font-bold font-poppins text-secondary text-sm sm:text-base">
+                  <FileText className="w-5 h-5 text-cyan-400" />
+                  <span className="font-bold font-poppins text-white text-sm sm:text-base">
                     Preview CV — Zahri Aksa Dautd, S.Kom.
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Button asChild size="sm">
+                  <Button asChild size="sm" className="bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-bold border-none">
                     <a href="/CV-Zahri-Aksa-Dautd.pdf" download="CV_Zahri_Aksa_Dautd.pdf">
                       <Download className="w-3.5 h-3.5 mr-1.5" />
                       <span>Download PDF</span>
@@ -393,7 +400,7 @@ export const ExperienceResumeSection = () => {
                   </Button>
                   <button
                     onClick={() => setIsPreviewOpen(false)}
-                    className="p-2 rounded-xl hover:bg-slate-200 text-slate-500 hover:text-secondary transition-colors"
+                    className="p-2 rounded-xl hover:bg-white/10 text-slate-300 hover:text-white transition-colors"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -430,7 +437,7 @@ export const ExperienceResumeSection = () => {
                           <span>Harvest Digital - Kota Malang</span>
                           <span>April 2026 - Juli 2026</span>
                         </div>
-                        <p className="text-[11px] text-primary font-semibold italic">Web Development (Full Stack)</p>
+                        <p className="text-[11px] text-blue-600 font-semibold italic">Web Development (Full Stack)</p>
                         <ul className="list-disc pl-4 text-[11px] text-slate-600 mt-1 space-y-0.5">
                           <li>Mengembangkan dan merancang website secara full-stack sesuai spesifikasi klien.</li>
                           <li>Pemeliharaan, debugging, dan pembaruan fitur untuk performa website optimal.</li>
@@ -443,7 +450,7 @@ export const ExperienceResumeSection = () => {
                           <span>Harvest Solution - Kota Malang</span>
                           <span>Juni 2025 - Juli 2025</span>
                         </div>
-                        <p className="text-[11px] text-primary font-semibold italic">PKL Web Developer (Korean Grill Malang)</p>
+                        <p className="text-[11px] text-blue-600 font-semibold italic">PKL Web Developer (Korean Grill Malang)</p>
                         <ul className="list-disc pl-4 text-[11px] text-slate-600 mt-1 space-y-0.5">
                           <li>Menganalisis kebutuhan & merancang sistem pemesanan website Korean Grill Malang.</li>
                           <li>Mengembangkan fitur, mengelola basis data, dan implementasi aplikasi web.</li>
@@ -472,7 +479,7 @@ export const ExperienceResumeSection = () => {
                     <a
                       href="/CV-Zahri-Aksa-Dautd.pdf"
                       download="CV_Zahri_Aksa_Dautd.pdf"
-                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-primary text-white font-bold text-xs shadow-md hover:bg-primary/90 transition-all"
+                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs shadow-md hover:scale-105 transition-all"
                     >
                       <Download className="w-4 h-4" />
                       <span>Download Dokumen Lengkap (PDF)</span>
